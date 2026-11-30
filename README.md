@@ -82,6 +82,14 @@ docker build -t tailnet-mcp .
 docker run --rm tailnet-mcp bin/ci   # everything CI checks; POSTGRES_URL adds a run on PostgreSQL
 ```
 
+## Environment
+
+| Variable | Purpose |
+|---|---|
+| `POSTGRES_URL` | A PostgreSQL database for `bin/ci`'s run on PostgreSQL |
+
+An application sets `MCP_HOST` or its own variable and passes it to `config.host`.
+
 ## Deployment
 
 A merge to `master` runs CI. When the version in `lib/tailnet_mcp/version.rb` is new, CI tags it `v<version>`. An application pins a tag in its Gemfile and moves the pin to take a change.
